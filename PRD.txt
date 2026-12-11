@@ -1,0 +1,11 @@
+PRODUCT REQUIREMENTS DOCUMENT
+
+The source PRD was not included with the request. Replace this file with the
+approved PRD before treating the scaffold as the implementation specification.
+
+Current scaffold assumptions:
+- The product is a browser-based mini CRM for managing leads and notes.
+- An administrator authenticates with an email address and password.
+- The frontend uses React and Vite; the API uses Express and MongoDB.
+
+These are provisional assumptions, not confirmed product requirements.
