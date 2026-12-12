@@ -5,11 +5,12 @@ const mongoose = require('mongoose');
 const env = require('./config/env');
 const { connectDB } = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
+const leadRoutes = require('./routes/leadRoutes');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 
-app.use(cors({ origin: env.clientUrl }));
+app.use(cors({ origin: env.clientUrl || 'http://localhost:5173' }));
 app.use(express.json({ limit: '100kb' }));
 
 app.get('/api/health', (req, res) => {
@@ -21,7 +22,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
-// app.use('/api/leads', leadRoutes);   // Step 5
+app.use('/api/leads', leadRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
@@ -29,7 +30,7 @@ app.use(errorHandler);
 connectDB()
   .then(() => {
     app.listen(env.port, () => {
-      console.log(`API listening on http://localhost:${env.port} (CORS origin: ${env.clientUrl})`);
+      console.log(`API listening on http://localhost:${env.port}`);
     });
   })
   .catch((err) => {
